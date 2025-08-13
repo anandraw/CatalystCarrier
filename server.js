@@ -81,11 +81,22 @@ const pool = new Pool({
         contact TEXT NOT NULL
       )
     `);
-    console.log("✅ Table ready");
+    console.log("Table ready");
   } catch (err) {
-    console.error("❌ Error creating table:", err);
+    console.error("Error creating table:", err);
   }
 })();
+
+// GET — Fetch all contacts
+app.get('/api/contacts', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT * FROM contacts ORDER BY id DESC');
+    res.json(result.rows);
+  } catch (err) {
+    console.error("Fetch error:", err);
+    res.status(500).json({ success: false, message: 'Database error' });
+  }
+});
 
 // API endpoint
 app.post('/api/contact', async (req, res) => {
@@ -102,13 +113,13 @@ app.post('/api/contact', async (req, res) => {
     );
     res.json({ success: true, message: 'Contact saved successfully!' });
   } catch (err) {
-    console.error("❌ DB insert error:", err);
+    console.error("DB insert error:", err);
     res.status(500).json({ success: false, message: 'Database error' });
   }
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}`);
 });
 
 
